@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silo — Saunas Bariloche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crema:#f7f2e9; --crema2:#efe8da; --tinta:#26291f; --verde:#2e4b39; --verde-osc:#1f3628; --cobre:#b07a4a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--crema);color:var(--tinta);line-height:1.6}
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;font-weight:400}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  video{display:block;width:100%;background:#000}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 6vw}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+      padding:14px 5vw;background:rgba(247,242,233,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(38,41,31,.08)}
+  .marca{display:flex;align-items:center;gap:14px}
+  .marca img{height:44px;width:auto}
+  .marca span{font-family:'Fraunces',serif;font-size:1.15rem;letter-spacing:.04em}
+  nav .logo-plate{position:absolute;top:0;left:5vw;z-index:1;display:flex;align-items:flex-start;justify-content:center;
+    background:var(--crema);border-radius:0 0 18px 18px;padding:4px 10px 10px;box-shadow:0 8px 16px rgba(38,41,31,.16)}
+  nav .logo-plate img{height:98px;width:auto;display:block}
+  nav .logo-plate + span{margin-left:92px}
+  .navlinks{display:flex;gap:34px;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+  .navlinks a:hover{color:var(--verde)}
+  .btn-wa{background:var(--verde);color:var(--crema);padding:10px 22px;border-radius:999px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;transition:.25s}
+  .btn-wa:hover{background:var(--verde-osc)}
+
+  /* HERO */
+  header{height:88vh;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+  header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+  header::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(31,42,32,.68) 0%,rgba(31,42,32,.1) 55%,rgba(31,42,32,0) 78%)}
+  .hero-texto{position:relative;z-index:2;color:var(--crema);padding:0 6vw 8vh}
+  .hero-texto p.kicker{letter-spacing:.35em;text-transform:uppercase;font-size:.78rem;margin-bottom:16px;opacity:.9}
+  .hero-texto h1{font-size:clamp(3rem,9vw,6.5rem);line-height:1;font-weight:300}
+
+  /* INTRO */
+  .intro{padding:14vh 0 10vh}
+  .intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:7vw;align-items:center}
+  .intro-texto p.desc{font-family:'Fraunces',serif;font-size:clamp(1.3rem,2.3vw,1.8rem);line-height:1.5;font-weight:300;margin-bottom:28px}
+  .intro-texto p.desc em{font-style:italic;color:var(--verde)}
+  .specs{display:flex;gap:30px;border-top:1px solid rgba(38,41,31,.15);padding-top:20px;flex-wrap:wrap}
+  .specs div span{display:block;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:#8a8d7f;margin-bottom:4px}
+  .specs div b{font-weight:500;font-size:1.05rem}
+  .intro-img{overflow:hidden;border-radius:16px;box-shadow:0 10px 24px rgba(20,20,15,.18)}
+  .intro-img img{width:100%;height:62vh;object-fit:cover}
+
+  /* GALERIA */
+  .seccion-titulo{text-align:center;margin-bottom:7vh}
+  .seccion-titulo .kicker{letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;color:var(--cobre);display:block;margin-bottom:14px}
+  .seccion-titulo h2{font-size:clamp(2rem,4vw,3rem);font-weight:300}
+  .galeria{padding:10vh 0}
+  .grid-galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid-galeria img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .6s ease}
+  .grid-galeria a{overflow:hidden;display:block;border-radius:10px;box-shadow:0 8px 18px rgba(20,20,15,.16)}
+  .grid-galeria a:hover img{transform:scale(1.05)}
+
+  /* DIMENSIONES */
+  .dimensiones{background:var(--verde-osc);color:var(--crema);padding:12vh 0}
+  .dimensiones .seccion-titulo .kicker{color:var(--cobre)}
+  .grid-dim{display:grid;grid-template-columns:1fr 1fr;gap:5vw;margin-bottom:6vh}
+  .dim-item{text-align:center}
+  .dim-item img{width:100%;background:#101c14;border-radius:10px}
+  .dim-item p{margin-top:18px;font-family:'Fraunces',serif;font-style:italic;color:rgba(247,242,233,.7);font-size:.95rem}
+  .dim-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;border-top:1px solid rgba(247,242,233,.15);padding-top:24px}
+  .dim-specs div span{display:block;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(247,242,233,.5);margin-bottom:4px}
+  .dim-specs div b{font-weight:500;font-size:1.1rem;font-family:'Fraunces',serif;font-weight:300;color:var(--cobre)}
+
+  /* VIDEOS */
+  .videos{padding:12vh 0}
+  .grid-videos{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+  .video-item video{border-radius:10px;box-shadow:0 10px 24px rgba(20,20,15,.18)}
+
+  /* CIERRE */
+  .cierre{padding:14vh 0;text-align:center;background:var(--crema2)}
+  .cierre p{font-family:'Fraunces',serif;font-size:clamp(1.4rem,2.6vw,2rem);font-weight:300;max-width:26ch;margin:0 auto 36px}
+  .cierre p em{font-style:italic;color:var(--verde)}
+  .btn-grande{display:inline-block;padding:16px 42px;border-radius:999px;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;background:var(--verde);color:var(--crema);transition:.25s}
+  .btn-grande:hover{background:var(--verde-osc)}
+
+  footer{background:var(--verde-osc);color:rgba(247,242,233,.75);padding:50px 5vw;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;flex-wrap:wrap;gap:16px}
+  footer .logo-plate{display:flex;align-items:flex-start;justify-content:center;background:var(--crema);
+    border-radius:0 0 18px 18px;padding:4px 10px 10px;box-shadow:0 8px 16px rgba(38,41,31,.16)}
+  footer .logo-plate img{height:98px;width:auto;display:block}
+  footer .marca span{color:var(--crema)}
+
+  /* REVEAL AL SCROLL */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity 1.15s cubic-bezier(.22,.61,.36,1),transform 1.15s cubic-bezier(.22,.61,.36,1)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  .reveal-grupo > *{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.22,.61,.36,1),transform 1s cubic-bezier(.22,.61,.36,1)}
+  .reveal-grupo.visible > *{opacity:1;transform:translateY(0)}
+  .reveal-grupo.visible > *:nth-child(2){transition-delay:.15s}
+  .reveal-grupo.visible > *:nth-child(3){transition-delay:.3s}
+  .reveal-grupo.visible > *:nth-child(4){transition-delay:.45s}
+  @media (prefers-reduced-motion: reduce){
+    .reveal,.reveal-grupo > *{opacity:1;transform:none;transition:none}
+  }
+
+  @media(max-width:820px){
+    .navlinks{display:none}
+    .intro-grid{grid-template-columns:1fr;gap:30px}
+    .intro-img img{height:44vh}
+    .grid-galeria{grid-template-columns:repeat(2,1fr)}
+    .grid-dim{grid-template-columns:1fr;gap:8vh}
+    .dim-specs{grid-template-columns:repeat(2,1fr);gap:20px}
+    .grid-videos{grid-template-columns:1fr;gap:8vh}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="marca" href="index.html">
+    <span class="logo-plate"><img src="img/logo.png" alt="Saunas Bariloche"></span>
+    <span>Saunas Bariloche</span>
+  </a>
+  <div class="navlinks">
+    <a href="index.html#modelos">Modelos</a>
+    <a href="index.html#quienes-somos">Quienes Somos</a>
+    <a href="index.html#beneficios">Beneficios</a>
+    <a href="index.html#contacto">Contacto</a>
+  </div>
+  <a class="btn-wa" href="https://wa.me/5492944682189" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<header>
+  <img src="img/silo/foto-3.jpeg" alt="Sauna Silo, fachada con la puerta abierta y el fuego encendido adentro, entre los árboles">
+  <div class="hero-texto">
+    <p class="kicker">Modelo · Sauna silo</p>
+    <h1>Silo</h1>
+  </div>
+</header>
+
+<section class="intro wrap">
+  <div class="intro-grid">
+    <div class="intro-texto reveal">
+      <p class="desc">Silueta vertical y compacta. Bancos perimetrales, cielorraso en flor de aberturas <em>y el fuego en el centro.</em></p>
+      <div class="specs">
+        <div><span>Altura total</span><b>2,60 m</b></div>
+        <div><span>Altura interior</span><b>2,25 m</b></div>
+        <div><span>Diámetro</span><b>2,24 m</b></div>
+        <div><span>Calefacción</span><b>Leña</b></div>
+      </div>
+    </div>
+    <div class="intro-img reveal"><img src="img/silo/foto-2.jpeg" alt="Detalle del ojo de buey del sauna Silo, con reflejo de la flor de aberturas del techo"></div>
+  </div>
+</section>
+
+<section class="galeria wrap">
+  <div class="seccion-titulo reveal">
+    <span class="kicker">Galería</span>
+    <h2>El Silo, por dentro y por fuera</h2>
+  </div>
+  <div class="grid-galeria reveal">
+    <a href="img/silo/foto-1.jpeg" target="_blank"><img src="img/silo/foto-1.jpeg" alt="Vista cenital del interior del Silo, con la estufa y las piedras en el centro"></a>
+    <a href="img/silo/foto-5.jpeg" target="_blank"><img src="img/silo/foto-5.jpeg" alt="Interior del Silo con el fuego encendido y la flor de aberturas del techo"></a>
+    <a href="img/silo/foto-4.jpeg" target="_blank"><img src="img/silo/foto-4.jpeg" alt="Detalle de la puerta exterior del Silo"></a>
+    <a href="img/silo/foto-9.jpeg" target="_blank"><img src="img/silo/foto-9.jpeg" alt="Detalle de las dos ventanas ovaladas en la puerta del Silo"></a>
+    <a href="img/silo/foto-6.jpeg" target="_blank"><img src="img/silo/foto-6.jpeg" alt="Vista del techo del Silo desde arriba, flor de aberturas"></a>
+    <a href="img/silo/foto-7.jpeg" target="_blank"><img src="img/silo/foto-7.jpeg" alt="Detalle del techo del Silo con el sombrero de chapa"></a>
+    <a href="img/silo/foto-8.jpeg" target="_blank"><img src="img/silo/foto-8.jpeg" alt="Vista amplia del techo del Silo entre las hojas"></a>
+    <a href="img/silo/foto-10.jpeg" target="_blank"><img src="img/silo/foto-10.jpeg" alt="Detalle del Silo"></a>
+    <a href="img/silo/foto-11.jpeg" target="_blank"><img src="img/silo/foto-11.jpeg" alt="Detalle del Silo"></a>
+  </div>
+</section>
+
+<section class="dimensiones">
+  <div class="wrap">
+    <div class="seccion-titulo reveal">
+      <span class="kicker">Medidas</span>
+      <h2>Escala 1:20</h2>
+    </div>
+    <div class="grid-dim reveal-grupo">
+      <div class="dim-item">
+        <img src="img/silo/dimensiones-1.jpeg" alt="Corte del sauna Silo con medidas: altura total 260 cm, altura interior 225 cm, banco a 46 cm del piso">
+        <p>Corte</p>
+      </div>
+      <div class="dim-item">
+        <img src="img/silo/dimensiones-2.jpeg" alt="Planta del sauna Silo con medidas: diámetro 224 cm, banco de 45 cm, espesor de duela 3,5 cm">
+        <p>Planta</p>
+      </div>
+    </div>
+    <div class="dim-specs">
+      <div><span>Altura total</span><b>260 cm</b></div>
+      <div><span>Altura interior</span><b>225 cm</b></div>
+      <div><span>Diámetro exterior</span><b>224 cm</b></div>
+      <div><span>Banco</span><b>45 cm · a 46 cm del piso</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="videos wrap">
+  <div class="seccion-titulo reveal">
+    <span class="kicker">En video</span>
+    <h2>El Silo en movimiento</h2>
+  </div>
+  <div class="grid-videos reveal-grupo">
+    <div class="video-item">
+      <video controls preload="metadata" poster="img/silo/foto-5.jpeg">
+        <source src="video/silo-1.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="video-item">
+      <video controls preload="metadata" poster="img/silo/foto-1.jpeg">
+        <source src="video/silo-2.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="cierre reveal-grupo">
+  <p>El Silo se construye a medida, <em>listo para instalar en tu terreno.</em></p>
+  <a class="btn-grande" href="index.html#contacto">Consultar este modelo</a>
+</section>
+
+<script>
+(function(){
+  var revelables = document.querySelectorAll('.reveal, .reveal-grupo');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.15, rootMargin:'0px 0px -60px 0px'});
+    revelables.forEach(function(el){ io.observe(el); });
+  } else {
+    revelables.forEach(function(el){ el.classList.add('visible'); });
+  }
+})();
+</script>
+
+<footer>
+  <a class="marca" href="index.html">
+    <span class="logo-plate"><img src="img/logo.png" alt="Saunas Bariloche"></span>
+    <span>Saunas Bariloche</span>
+  </a>
+  <div>San Carlos de Bariloche · Río Negro · Argentina</div>
+  <div>Instagram · WhatsApp</div>
+</footer>
+
+</body>
+</html>
