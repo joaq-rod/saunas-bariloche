@@ -77,6 +77,13 @@
   .catalogo{max-width:920px;margin:0 auto;padding:28px 16px 20px;display:flex;flex-direction:column;gap:22px}
   .catalogo img{width:100%;height:auto;aspect-ratio:1600/2263;background:#e4dccb;border-radius:6px;box-shadow:0 8px 24px rgba(20,20,15,.16)}
 
+  /* SOBRE NOSOTROS (texto para leer y para buscadores) */
+  .sobre{max-width:680px;margin:0 auto;padding:44px 20px 8px;text-align:center;color:#4a4d42}
+  .sobre h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(1.5rem,3.6vw,2.1rem);color:var(--tinta);margin-bottom:16px}
+  .sobre p{font-size:.98rem;margin-bottom:14px}
+  .sobre ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 20px}
+  .sobre li{background:var(--crema);border:1px solid rgba(38,41,31,.12);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--tinta)}
+
   /* PIE */
   .pie{text-align:center;padding:36px 20px 48px}
   .pie h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(1.4rem,3.4vw,2rem);margin-bottom:20px}
@@ -130,6 +137,20 @@
   <img data-evento="vio_cierre" src="catalogo/pagina-8.jpg" srcset="catalogo/pagina-chica-8.jpg 800w, catalogo/pagina-8.jpg 1600w" sizes="(max-width:920px) 100vw, 900px" width="1600" height="2263" loading="lazy"
        alt="Distintas formas de habitar el calor, pensadas para cada lugar. En Bariloche y la zona nos encargamos de todo: traslado, instalación y acompañamiento. Envíos a todo el país.">
 </main>
+
+<section class="sobre" aria-labelledby="sobre-titulo">
+  <h2 id="sobre-titulo">Saunas de madera en Bariloche</h2>
+  <p>En Saunas Bariloche diseñamos y fabricamos saunas de madera, hechos a mano en la Patagonia. Todos los modelos incluyen estufa a leña diseñada para nuestros saunas, luz LED, bancos de madera y puerta con vidrio, y se pueden elegir en distintos colores y terminaciones.</p>
+  <ul>
+    <li>Sauna Barril · 2 a 8 personas</li>
+    <li>Sauna Silo · 6 personas</li>
+    <li>Sauna Compacto · 4 personas</li>
+    <li>Sauna Oruga · 4 personas</li>
+    <li>Oruga Integral · con ducha y cambiador</li>
+    <li>Sauna Nórdico · 4 personas</li>
+  </ul>
+  <p>Según el modelo, se hacen con pared maciza de eucalipto o con pared compuesta con aislación térmica. En Bariloche y la zona nos encargamos del traslado y la instalación, y enviamos a todo el país.</p>
+</section>
 
 <footer class="pie">
   <h2>¿Te interesa algún modelo?</h2>
